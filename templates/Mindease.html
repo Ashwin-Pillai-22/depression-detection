@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindEase - Mental Wellness Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .login-container {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            display: flex;
+            height: 500px;
+        }
+        
+        .login-form {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+        }
+        
+        .login-form h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            backdrop-filter: blur(5px);
+        }
+        
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .form-group label {
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            padding: 0 5px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #7B2FF7, #F107A3);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 0 12px rgba(123, 47, 247, 0.5);
+        }
+        
+        .btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(241, 7, 163, 0.6);
+        }
+        
+        .welcome-side {
+            flex: 1;
+            background: linear-gradient(45deg, #4a00e0, #8e2de2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+        
+        .welcome-side h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        .welcome-side p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .links {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+        
+        .links a, .toggle-register {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+        
+        .links a:hover, .toggle-register:hover {
+            color: white;
+        }
+        
+        .screening-section {
+            display: none;
+        }
+        
+        .screening-section.active {
+            display: block;
+        }
+        
+        .question-container {
+            margin-bottom: 30px;
+        }
+        
+        .question-text label {
+            display: block;
+            margin-bottom: 15px;
+            font-weight: 500;
+            color: white;
+        }
+        
+        .response-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            transition: background 0.2s;
+        }
+        
+        .option:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .option input {
+            margin-right: 10px;
+        }
+        
+        .option span {
+            color: white;
+        }
+        
+        .results-container {
+            color: white;
+            text-align: center;
+        }
+        
+        .severity-indicator {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .severity-indicator.minimal {
+            background: rgba(76, 175, 80, 0.3);
+            color: #4CAF50;
+        }
+        
+        .severity-indicator.mild {
+            background: rgba(255, 193, 7, 0.3);
+            color: #FFC107;
+        }
+        
+        .severity-indicator.moderate {
+            background: rgba(255, 152, 0, 0.3);
+            color: #FF9800;
+        }
+        
+        .severity-indicator.moderately-severe {
+            background: rgba(244, 67, 54, 0.3);
+            color: #F44336;
+        }
+        
+        .severity-indicator.severe {
+            background: rgba(244, 67, 54, 0.5);
+            color: #FF5252;
+        }
+        
+        .recommendation-list {
+            list-style: none;
+            text-align: left;
+            margin: 20px 0;
+        }
+        
+        .recommendation-list li {
+            padding: 10px;
+            margin: 10px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Portal -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-form">
+            <div id="loginSection">
+                <h1>Welcome Back</h1>
+                <p class="tagline">Continue your MindEase journey</p>
+                
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn">Login</button>
+                </form>
+                
+                <div class="links">
+                    <a href="#">Forgot password?</a>
+                    <button class="toggle-register" onclick="toggleRegister()">Create an account</button>
+                </div>
+            </div>
+            
+            <div id="registerSection" style="display: none;">
+                <h1>Create Account</h1>
+                <p class="tagline">Begin your MindEase journey today</p>
+                
+                <form id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-confirm">Confirm Password</label>
+                        <input type="password" id="register-confirm" placeholder="Confirm your password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn">Register</button>
+                    
+                    <button type="button" class="toggle-register" style="margin-top: 15px;" onclick="toggleLogin()">Already have an account? Login</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="welcome-side">
+            <h1>MindEase</h1>
+            <p>Your mental wellness companion</p>
+        </div>
+    </div>
+    
+    <!-- Depression Screening Modal -->
+    <div id="screeningModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); z-index: 1000; display: flex; align-items: center; justify-content: center;">
+        <div style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border-radius: 20px; padding: 40px; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto; color: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2>Depression Screening (PHQ-9)</h2>
+                <button onclick="closeScreening()" style="background: none; border: none; color: white; font-size: 24px; cursor: pointer;">×</button>
+            </div>
+            
+            <p>Over the <strong>last 2 weeks</strong>, how often have you been bothered by any of the following problems?</p>
+            
+            <form id="screeningForm" onsubmit="handleScreening(event)">
+                <div id="questionsContainer">
+                    {% for i in range(9) %}
+                    <div class="question-container">
+                        <div class="question-text">
+                            <label>{{ i + 1 }}. {{ questions[i] }}</label>
+                        </div>
+                        <div class="response-options">
+                            <label class="option">
+                                <input type="radio" name="q{{ i + 1 }}" value="Not at all" required>
+                                <span>Not at all</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q{{ i + 1 }}" value="Several days">
+                                <span>Several days</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q{{ i + 1 }}" value="More than half the days">
+                                <span>More than half the days</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q{{ i + 1 }}" value="Nearly every day">
+                                <span>Nearly every day</span>
+                            </label>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <div id="resultsContainer" class="results-container" style="display: none;">
+                    <h2>Your Screening Results</h2>
+                    <div class="severity-indicator" id="severityLevel">Minimal</div>
+                    <div id="severityDescription"></div>
+                    
+                    <div style="margin-top: 20px; text-align: left;">
+                        <h3>Recommendations:</h3>
+                        <ul class="recommendation-list" id="recommendationList"></ul>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn" id="submitBtn" style="margin-top: 20px;">Submit Screening</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleRegister() {
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('registerSection').style.display = 'block';
+        }
+        
+        function toggleLogin() {
+            document.getElementById('registerSection').style.display = 'none';
+            document.getElementById('loginSection').style.display = 'block';
+        }
+        
+        function handleLogin(e) {
+            e.preventDefault();
+            alert('Login functionality would be implemented here');
+        }
+        
+        function handleRegister(e) {
+            e.preventDefault();
+            alert('Registration functionality would be implemented here');
+        }
+        
+        function handleScreening(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(document.getElementById('screeningForm'));
+            
+            fetch('{{ url_for("predict") }}', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    alert(data.error);
+                } else {
+                    showResults(data);
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        }
+        
+        function showResults(data) {
+            document.getElementById('questionsContainer').style.display = 'none';
+            document.getElementById('resultsContainer').style.display = 'block';
+            document.getElementById('submitBtn').style.display = 'none';
+            
+            const severityLevel = document.getElementById('severityLevel');
+            severityLevel.textContent = data.severity;
+            severityLevel.className = 'severity-indicator ' + data.severity.toLowerCase().replace(/\s+/g, '-');
+            
+            document.getElementById('severityDescription').textContent = data.description;
+            
+            const recommendationList = document.getElementById('recommendationList');
+            recommendationList.innerHTML = '';
+            data.recommendations.forEach(rec => {
+                const li = document.createElement('li');
+                li.textContent = rec;
+                recommendationList.appendChild(li);
+            });
+        }
+        
+        function closeScreening() {
+            document.getElementById('screeningModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
